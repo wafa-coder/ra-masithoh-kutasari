@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #faf9f5;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f2f5f1;
+  --color-forest-deep: #0f2419;
+  --color-forest-mid: #163324;
+  --color-border-hair: #e2e7df;
+
+  --color-ink: #142219;
+  --color-ink-muted: #4d5d52;
+  --color-ink-subtle: #66776c;
+
+  --color-emerald-primary: #17693f;
+  --color-emerald-hover: #115130;
+  --color-emerald-tint: #e7f3ec;
+
+  --color-amber-warm: #e5a93c;
+  --color-amber-tint: #fcf4e3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-article {
+  overflow-wrap: anywhere;
+}
+
+.prose-article h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-article h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-article p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #2c3a30;
+}
+
+.prose-article ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.prose-article ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.prose-article a {
+  color: var(--color-emerald-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.prose-article img {
+  border-radius: 0.75rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose-article blockquote {
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-surface-soft);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink-muted);
+}

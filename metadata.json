@@ -1,0 +1,6 @@
+{
+  "name": "RA Masithoh Kutasari",
+  "description": "Website resmi dan sistem pengelolaan konten RA Masithoh Kutasari — informasi profil sekolah, program pembelajaran, berita, galeri kegiatan, dan pendaftaran peserta didik baru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
