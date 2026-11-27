@@ -143,11 +143,74 @@ async function startServer() {
     express.static(UPLOADS_DIR),
   );
 
-  // SEO: robots.txt & sitemap.xml
+  // SEO: robots.txt, llms.txt & sitemap.xml
   app.get('/robots.txt', (req, res) => {
     const baseUrl = getBaseUrl();
     res.type('text/plain').send(
-      `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${escapeXml(baseUrl)}/sitemap.xml\n`,
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        '# AI Crawlers',
+        'User-agent: Google-Extended',
+        'Allow: /',
+        '',
+        'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: Bingbot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        `Sitemap: ${escapeXml(baseUrl)}/sitemap.xml`,
+        '',
+      ].join('\n'),
+    );
+  });
+
+  // llms.txt — AI-friendly site summary (https://llmstxt.org)
+  app.get('/llms.txt', (_req, res) => {
+    const settings = getAllSettings() as unknown as Record<string, string>;
+    const schoolName = settings.schoolName?.trim() || 'RA Masyitoh Kutasari';
+    const baseUrl = getBaseUrl();
+    res.type('text/plain').send(
+      [
+        `# ${schoolName}`,
+        '',
+        `> ${schoolName} (NPSN 69739617) adalah satuan pendidikan Raudhatul Athfal / Taman Kanak-Kanak Islam di Desa Kutasari, Kecamatan Cipari, Kabupaten Cilacap, Jawa Tengah 53262.`,
+        `> Website resmi: ${baseUrl}`,
+        '',
+        '## Halaman Utama',
+        '',
+        `- [Beranda](${baseUrl}/)`,
+        `- [Profil, Visi & Misi](${baseUrl}/profil)`,
+        `- [Tenaga Pendidik & Guru](${baseUrl}/guru)`,
+        `- [Program Pendidikan](${baseUrl}/program)`,
+        `- [Berita & Kegiatan](${baseUrl}/berita)`,
+        `- [Galeri Kegiatan](${baseUrl}/galeri)`,
+        `- [Pendaftaran Murid Baru (PPDB)](${baseUrl}/pendaftaran)`,
+        `- [Kontak & Lokasi](${baseUrl}/kontak)`,
+        '',
+        '## Informasi Penting',
+        '',
+        '- Nama resmi: RA Masyitoh Kutasari (juga dikenal sebagai RA Masithoh Kutasari)',
+        '- NPSN: 69739617',
+        '- Jenjang: Raudhatul Athfal (setara TK/PAUD) di bawah Kementerian Agama',
+        `- Alamat: ${settings.address || 'Desa Kutasari, Kec. Cipari, Kab. Cilacap, Jawa Tengah 53262'}`,
+        '- Fokus: Pendidikan anak usia dini berbasis nilai-nilai Islam, pembiasaan akhlak mulia, hafalan surat pendek dan doa harian',
+        '- Kelompok: A (usia 4-5 tahun) dan B (usia 5-6 tahun)',
+        '',
+      ].join('\n'),
     );
   });
 
