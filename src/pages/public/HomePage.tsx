@@ -57,11 +57,13 @@ export function HomePage() {
     : '';
 
   useDocumentMeta({
-    title: `${schoolName} – Taman Kanak-Kanak Islam Ramah Anak`,
+    title: `${schoolName} – TK Islam & PAUD Ramah Anak di Cipari, Cilacap`,
     description:
-      settings?.tagline ||
-      'Website resmi RA Masyitoh Kutasari. Kenali profil, program pembelajaran Islami, guru, galeri kegiatan, dan pendaftaran murid baru.',
+      settings?.tagline && !settings.tagline.includes('Pendidikan Anak Usia Dini Islami yang Hangat')
+        ? settings.tagline
+        : 'Website resmi RA Masyitoh Kutasari (NPSN 69739617), Raudhatul Athfal / TK Islam ramah anak di Desa Kutasari, Kec. Cipari, Kab. Cilacap. Info profil, program Islami, guru, galeri, dan PPDB online.',
     schoolName,
+    keywords: 'TK Islam Cipari, PAUD Kutasari Cilacap, PPDB RA Masyitoh Kutasari',
   });
 
   return (

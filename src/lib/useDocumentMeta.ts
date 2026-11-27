@@ -5,7 +5,26 @@ interface MetaOptions {
   title: string;
   description: string;
   schoolName?: string;
+  keywords?: string;
 }
+
+const DEFAULT_KEYWORDS = [
+  'RA Masyitoh Kutasari',
+  'RA Masithoh Kutasari',
+  'Raudhatul Athfal Kutasari',
+  'TK Islam Kutasari',
+  'TK Cipari',
+  'RA Cipari',
+  'PAUD Cipari',
+  'TK Islam Cilacap',
+  'RA Cilacap',
+  'PAUD Cilacap',
+  'sekolah anak usia dini Cipari',
+  'PPDB RA Masyitoh Kutasari',
+  'pendaftaran TK Cipari Cilacap',
+  'pendidikan anak usia dini Islami',
+  'NPSN 69739617',
+].join(', ');
 
 function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -36,7 +55,7 @@ function toAbsolute(value: string | null | undefined, origin: string): string | 
   return `${origin}${clean.startsWith('/') ? '' : '/'}${clean}`;
 }
 
-export function useDocumentMeta({ title, description, schoolName }: MetaOptions) {
+export function useDocumentMeta({ title, description, schoolName, keywords }: MetaOptions) {
   const { settings } = useSchool();
 
   useEffect(() => {
@@ -46,6 +65,7 @@ export function useDocumentMeta({ title, description, schoolName }: MetaOptions)
 
     document.title = title;
     setMetaTag('name', 'description', description);
+    setMetaTag('name', 'keywords', keywords ? `${keywords}, ${DEFAULT_KEYWORDS}` : DEFAULT_KEYWORDS);
     setMetaTag('name', 'robots', 'index, follow, max-image-preview:large');
     setMetaTag('property', 'og:type', 'website');
     setMetaTag('property', 'og:locale', 'id_ID');
@@ -73,8 +93,19 @@ export function useDocumentMeta({ title, description, schoolName }: MetaOptions)
         '@context': 'https://schema.org',
         '@type': 'Preschool',
         name,
+        alternateName: ['RA Masithoh Kutasari', 'Raudhatul Athfal Masyitoh Kutasari', 'TK Islam Kutasari'],
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'NPSN',
+          value: '69739617',
+        },
         description,
         url: origin,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: -7.84016,
+          longitude: 109.04016,
+        },
       };
       if (image) schema.image = image;
       const phone = settings?.phone || settings?.whatsapp;
@@ -84,6 +115,9 @@ export function useDocumentMeta({ title, description, schoolName }: MetaOptions)
         schema.address = {
           '@type': 'PostalAddress',
           streetAddress: settings.address,
+          addressLocality: 'Kutasari, Cipari',
+          addressRegion: 'Kabupaten Cilacap, Jawa Tengah',
+          postalCode: '53262',
           addressCountry: 'ID',
         };
       }
@@ -100,5 +134,5 @@ export function useDocumentMeta({ title, description, schoolName }: MetaOptions)
       }
       script.textContent = JSON.stringify(schema);
     }
-  }, [title, description, schoolName, settings]);
+  }, [title, description, schoolName, keywords, settings]);
 }
