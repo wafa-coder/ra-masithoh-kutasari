@@ -9,7 +9,7 @@ import { useDocumentMeta } from '../../lib/useDocumentMeta';
 
 export function GalleryPage() {
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const [albums, setAlbums] = useState<Album[]>([]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [selectedAlbumId, setSelectedAlbumId] = useState<number | 'all'>('all');
@@ -145,7 +145,7 @@ export function GalleryPage() {
                     <p className="text-[11px] font-medium text-white/75">{photo.albumTitle}</p>
                   )}
                   <p className="text-sm font-medium text-white line-clamp-2 leading-snug">
-                    {photo.caption || 'Kegiatan anak RA Masithoh Kutasari'}
+                    {photo.caption || 'Kegiatan anak RA Masyitoh Kutasari'}
                   </p>
                 </div>
               </button>

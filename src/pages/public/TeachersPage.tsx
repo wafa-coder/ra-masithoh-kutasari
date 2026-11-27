@@ -8,7 +8,7 @@ import { useDocumentMeta } from '../../lib/useDocumentMeta';
 
 export function TeachersPage() {
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

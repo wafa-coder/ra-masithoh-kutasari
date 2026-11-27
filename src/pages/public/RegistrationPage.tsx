@@ -13,7 +13,7 @@ import {
 
 export function RegistrationPage() {
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
 
   useDocumentMeta({
     title: `Pendaftaran Murid Baru – ${schoolName}`,

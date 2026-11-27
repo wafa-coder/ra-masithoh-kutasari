@@ -31,7 +31,7 @@ export function AdminPostsPage() {
   const [deleting, setDeleting] = useState(false);
 
   useDocumentMeta({
-    title: 'Kelola Berita – Admin RA Masithoh Kutasari',
+    title: 'Kelola Berita – Admin RA Masyitoh Kutasari',
     description: 'Tambah, ubah, dan terbitkan berita atau pengumuman sekolah.',
   });
 

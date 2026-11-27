@@ -49,7 +49,7 @@ export function useDocumentMeta({ title, description, schoolName }: MetaOptions)
     setMetaTag('name', 'robots', 'index, follow, max-image-preview:large');
     setMetaTag('property', 'og:type', 'website');
     setMetaTag('property', 'og:locale', 'id_ID');
-    setMetaTag('property', 'og:site_name', 'RA Masithoh Kutasari');
+    setMetaTag('property', 'og:site_name', 'RA Masyitoh Kutasari');
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonical);

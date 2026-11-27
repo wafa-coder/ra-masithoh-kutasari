@@ -18,7 +18,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   const { settings } = useSchool();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const waUrl = settings?.whatsapp
     ? buildWhatsappUrl(
         settings.whatsapp,

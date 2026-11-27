@@ -27,7 +27,7 @@ export function AdminTeachersPage() {
   const [deleting, setDeleting] = useState(false);
 
   useDocumentMeta({
-    title: 'Guru & Staf – Admin RA Masithoh Kutasari',
+    title: 'Guru & Staf – Admin RA Masyitoh Kutasari',
     description: 'Tambah, ubah, hapus, dan atur urutan tampil guru dan staf sekolah.',
   });
 

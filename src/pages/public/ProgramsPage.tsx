@@ -7,7 +7,7 @@ import { parseDailyScheduleJson, parseProgramsJson } from '../../lib/validators'
 
 export function ProgramsPage() {
   const { settings, loading } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
 
   useDocumentMeta({
     title: `Program Pembelajaran – ${schoolName}`,

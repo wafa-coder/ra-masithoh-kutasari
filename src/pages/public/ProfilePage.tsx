@@ -8,7 +8,7 @@ import { parseMultilineList } from '../../lib/validators';
 
 export function ProfilePage() {
   const { settings, loading } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
 
   useDocumentMeta({
     title: `Profil Sekolah – ${schoolName}`,

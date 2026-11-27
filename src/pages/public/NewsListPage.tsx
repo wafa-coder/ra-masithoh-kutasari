@@ -11,7 +11,7 @@ import { formatIndonesianDate } from '../../lib/validators';
 
 export function NewsListPage() {
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const [posts, setPosts] = useState<Post[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);

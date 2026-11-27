@@ -30,7 +30,7 @@ export function AdminGalleryPage() {
   const [deleting, setDeleting] = useState(false);
 
   useDocumentMeta({
-    title: 'Kelola Galeri – Admin RA Masithoh Kutasari',
+    title: 'Kelola Galeri – Admin RA Masyitoh Kutasari',
     description: 'Unggah banyak foto kegiatan sekaligus dan kelompokkan per album.',
   });
 

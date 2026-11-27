@@ -21,9 +21,9 @@ export function AdminLoginPage() {
 
   useDocumentMeta({
     title: initialized
-      ? 'Masuk Pengelola – RA Masithoh Kutasari'
-      : 'Aktivasi Admin Pertama – RA Masithoh Kutasari',
-    description: 'Halaman masuk pengelola konten website RA Masithoh Kutasari.',
+      ? 'Masuk Pengelola – RA Masyitoh Kutasari'
+      : 'Aktivasi Admin Pertama – RA Masyitoh Kutasari',
+    description: 'Halaman masuk pengelola konten website RA Masyitoh Kutasari.',
   });
 
   if (loading) {

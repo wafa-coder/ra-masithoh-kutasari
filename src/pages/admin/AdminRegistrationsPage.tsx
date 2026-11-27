@@ -26,7 +26,7 @@ export function AdminRegistrationsPage() {
   const [exporting, setExporting] = useState(false);
 
   useDocumentMeta({
-    title: 'Data Pendaftar PPDB – Admin RA Masithoh Kutasari',
+    title: 'Data Pendaftar PPDB – Admin RA Masyitoh Kutasari',
     description: 'Kelola calon murid baru yang mendaftar melalui website.',
   });
 
@@ -190,7 +190,7 @@ export function AdminRegistrationsPage() {
               {items.map((reg) => {
                 const waHref = buildWhatsappUrl(
                   reg.whatsapp,
-                  `Assalamu'alaikum Bapak/Ibu ${reg.parentName}, kami dari panitia PPDB RA Masithoh Kutasari menindaklanjuti pendaftaran ananda ${reg.childName}.`,
+                  `Assalamu'alaikum Bapak/Ibu ${reg.parentName}, kami dari panitia PPDB RA Masyitoh Kutasari menindaklanjuti pendaftaran ananda ${reg.childName}.`,
                 );
                 return (
                   <div
@@ -280,7 +280,7 @@ export function AdminRegistrationsPage() {
                   {items.map((reg) => {
                     const waHref = buildWhatsappUrl(
                       reg.whatsapp,
-                      `Assalamu'alaikum Bapak/Ibu ${reg.parentName}, kami dari panitia PPDB RA Masithoh Kutasari menindaklanjuti pendaftaran ananda ${reg.childName}.`,
+                      `Assalamu'alaikum Bapak/Ibu ${reg.parentName}, kami dari panitia PPDB RA Masyitoh Kutasari menindaklanjuti pendaftaran ananda ${reg.childName}.`,
                     );
                     return (
                       <tr key={reg.id} className="hover:bg-canvas">

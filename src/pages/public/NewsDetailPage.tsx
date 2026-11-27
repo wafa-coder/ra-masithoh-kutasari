@@ -12,7 +12,7 @@ import { formatIndonesianDate } from '../../lib/validators';
 export function NewsDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);

@@ -4,7 +4,7 @@ import { useDocumentMeta } from '../../lib/useDocumentMeta';
 
 export function NotFoundPage() {
   useDocumentMeta({
-    title: 'Halaman Tidak Ditemukan – RA Masithoh Kutasari',
+    title: 'Halaman Tidak Ditemukan – RA Masyitoh Kutasari',
     description: 'Maaf, halaman yang Anda cari tidak tersedia.',
   });
 

@@ -76,7 +76,7 @@ export function AdminLayout({
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border-hair bg-surface">
         <div className="h-16 px-5 flex items-center border-b border-border-hair">
           <Link to="/admin" className="font-display font-bold text-base text-ink truncate">
-            Admin RA Masithoh
+            Admin RA Masyitoh
           </Link>
         </div>
         <nav aria-label="Menu admin" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
@@ -120,7 +120,7 @@ export function AdminLayout({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="h-16 px-4 flex items-center justify-between border-b border-border-hair">
-              <span className="font-display font-bold text-base text-ink truncate">Admin RA Masithoh</span>
+              <span className="font-display font-bold text-base text-ink truncate">Admin RA Masyitoh</span>
               <button
                 type="button"
                 aria-label="Tutup menu admin"

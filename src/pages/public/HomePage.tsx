@@ -43,7 +43,7 @@ export function HomePage() {
   }, []);
 
   const settings = data?.settings || ctxSettings;
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
   const registrationEnabled = isRegistrationEnabled(settings);
   const programs = settings ? parseProgramsJson(settings.programsJson) : [];
   const posts = data?.posts || [];
@@ -60,7 +60,7 @@ export function HomePage() {
     title: `${schoolName} – Taman Kanak-Kanak Islam Ramah Anak`,
     description:
       settings?.tagline ||
-      'Website resmi RA Masithoh Kutasari. Kenali profil, program pembelajaran Islami, guru, galeri kegiatan, dan pendaftaran murid baru.',
+      'Website resmi RA Masyitoh Kutasari. Kenali profil, program pembelajaran Islami, guru, galeri kegiatan, dan pendaftaran murid baru.',
     schoolName,
   });
 
@@ -72,13 +72,13 @@ export function HomePage() {
           <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
             <HeroEnter delay={0.04}>
               <p className="text-sm font-semibold text-emerald-primary tracking-wide">
-                Raudhatul Athfal · Kutasari
+                Raudhatul Athfal · Cipari, Cilacap
               </p>
             </HeroEnter>
             <HeroEnter delay={0.1}>
               <h1 className="font-display text-[clamp(1.85rem,4.2vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink text-balance">
                 {settings?.heroTitle ||
-                  'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masithoh Kutasari'}
+                  'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masyitoh Kutasari'}
               </h1>
             </HeroEnter>
             <HeroEnter delay={0.16}>
@@ -308,7 +308,7 @@ export function HomePage() {
                     >
                       <SafeImage
                         src={photo.url}
-                        alt={photo.caption || 'Kegiatan anak RA Masithoh Kutasari'}
+                        alt={photo.caption || 'Kegiatan anak RA Masyitoh Kutasari'}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
@@ -390,7 +390,7 @@ export function HomePage() {
               Siap Bergabung dengan Keluarga Besar {schoolName}?
             </h2>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Isi formulir pendaftaran daring dalam beberapa menit atau kunjungi sekolah kami di Kutasari untuk silaturahmi langsung.
+              Isi formulir pendaftaran daring dalam beberapa menit atau kunjungi sekolah kami di Desa Kutasari, Kec. Cipari, Kab. Cilacap untuk silaturahmi langsung.
             </p>
             {settings?.address && (
               <p className="text-sm text-ink-subtle flex items-start gap-2 pt-1">

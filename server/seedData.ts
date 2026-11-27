@@ -4,20 +4,20 @@ import type { SiteSettings } from '../src/lib/types';
 // Data awal ini adalah placeholder terstruktur agar website dapat diuji sebelum pengisian data resmi sekolah.
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  schoolName: 'RA Masithoh Kutasari',
+  schoolName: 'RA Masyitoh Kutasari',
   tagline: 'Pendidikan Anak Usia Dini Islami yang Hangat & Ramah Anak',
-  heroTitle: 'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masithoh Kutasari',
+  heroTitle: 'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masyitoh Kutasari',
   heroSubtitle:
-    'Raudhatul Athfal di Kutasari yang mendampingi langkah awal ananda mengenal huruf, Al-Qur’an, kemandirian, dan keceriaan belajar.', // TODO: Sesuaikan kalimat sambutan hero
+    'Raudhatul Athfal di Desa Kutasari, Kec. Cipari, Kab. Cilacap yang mendampingi langkah awal ananda mengenal huruf, Al-Qur’an, kemandirian, dan keceriaan belajar.', // TODO: Sesuaikan kalimat sambutan hero
   heroImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.webp', // TODO: Ganti dengan foto sekolah asli
-  logoUrl: '', // TODO: Unggah logo resmi RA Masithoh Kutasari melalui Admin
+  logoUrl: '', // TODO: Unggah logo resmi RA Masyitoh Kutasari melalui Admin
   welcomeMessage:
-    'Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di halaman resmi RA Masithoh Kutasari. Kami hadir sebagai mitra orang tua dalam menyiapkan fondasi karakter Islami, rasa ingin tahu, dan kegembiraan belajar bagi buah hati tercinta sebelum memasuki jenjang sekolah dasar.', // TODO: Ganti dengan sambutan resmi Kepala Sekolah
+    'Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di halaman resmi RA Masyitoh Kutasari. Kami hadir sebagai mitra orang tua dalam menyiapkan fondasi karakter Islami, rasa ingin tahu, dan kegembiraan belajar bagi buah hati tercinta sebelum memasuki jenjang sekolah dasar.', // TODO: Ganti dengan sambutan resmi Kepala Sekolah
   principalName: 'TODO: Nama Kepala Sekolah, S.Pd.I', // TODO: Isi nama lengkap kepala sekolah
   history:
-    'TODO: Tuliskan sejarah singkat berdirinya RA Masithoh Kutasari, tahun berdiri, yayasan atau lembaga pengelola, serta perjalanan sekolah mendampingi anak-anak di lingkungan Kutasari.',
+    'RA Masyitoh Kutasari (NPSN: 69739617) adalah satuan pendidikan formal Raudhatul Athfal swasta di bawah naungan Kementerian Agama yang berlokasi di Desa Kutasari, Kecamatan Cipari, Kabupaten Cilacap, Jawa Tengah. TODO: Lengkapi tahun berdiri, yayasan pengelola, dan perjalanan sekolah.',
   vision:
-    'TODO: Isi visi resmi RA Masithoh Kutasari (contoh: Mewujudkan generasi anak usia dini yang beriman, berakhlak mulia, sehat, ceria, dan mandiri).',
+    'TODO: Isi visi resmi RA Masyitoh Kutasari (contoh: Mewujudkan generasi anak usia dini yang beriman, berakhlak mulia, sehat, ceria, dan mandiri).',
   mission: [
     'TODO: Misi 1 — Membiasakan perilaku Islami dan adab sehari-hari sejak dini.',
     'TODO: Misi 2 — Menyelenggarakan pembelajaran aktif melalui bermain yang bermakna.',
@@ -64,13 +64,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     { time: '09.45 – 10.15', activity: 'Cuci tangan, doa makan, makan bekal bersama, dan bermain' },
     { time: '10.15 – 10.45', activity: 'Bercerita kisah teladan, evaluasi kegiatan, dan doa pulang' },
   ]),
-  address: 'TODO: Alamat lengkap RA Masithoh Kutasari, Desa Kutasari, Kec. Kutasari, Kab. Purbalingga', // TODO: Isi alamat lengkap sesuai domisili sekolah
+  address: 'Jl. Ir. Soekarno No. 11, Desa Kutasari, Kec. Cipari, Kab. Cilacap, Jawa Tengah 53262',
   whatsapp: '080000000000', // TODO: Isi nomor WhatsApp resmi panitia/sekolah
-  phone: '(0281) 000-000', // TODO: Isi nomor telepon kantor sekolah
-  email: 'kontak@ramasithohkutasari.sch.id', // TODO: Isi alamat email resmi sekolah
+  phone: '(0280) 000-000', // TODO: Isi nomor telepon kantor sekolah
+  email: 'kontak@ra-masyitoh-kutasari.web.id', // TODO: Isi alamat email resmi sekolah
   serviceHours: 'Senin – Sabtu, 07.30 – 12.00 WIB', // TODO: Sesuaikan jam layanan tata usaha/pendaftaran
-  mapsUrl: 'https://maps.google.com/?q=Kutasari', // TODO: Tempel tautan Google Maps resmi sekolah
-  mapsEmbedUrl: '', // TODO: Opsional — URL embed peta Google Maps resmi
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-7.84016,109.04016',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=-7.84016,109.04016&z=16&output=embed',
   instagramUrl: '', // TODO: Isi tautan Instagram resmi jika ada
   facebookUrl: '', // TODO: Isi tautan Facebook resmi jika ada
   youtubeUrl: '', // TODO: Isi tautan YouTube resmi jika ada
@@ -96,7 +96,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 export const INITIAL_TEACHERS = [
   {
     name: 'TODO: Nama Kepala Sekolah',
-    role: 'Kepala RA Masithoh Kutasari',
+    role: 'Kepala RA Masyitoh Kutasari',
     bio: 'TODO: Tuliskan pengalaman mendidik dan peran di sekolah.',
     photo: '/src/assets/images/teacher_portrait_sample_1795675540888.webp',
     sortOrder: 1,
@@ -160,9 +160,9 @@ export const INITIAL_POSTS = [
     title: 'Informasi Pendaftaran Peserta Didik Baru (Contoh)',
     slug: 'informasi-pendaftaran-peserta-didik-baru',
     summary:
-      'TODO: Ringkasan jadwal, persyaratan, dan tata cara pendaftaran murid baru di RA Masithoh Kutasari.',
+      'TODO: Ringkasan jadwal, persyaratan, dan tata cara pendaftaran murid baru di RA Masyitoh Kutasari.',
     content:
-      '<p><strong>TODO:</strong> Ini adalah contoh pengumuman pendaftaran murid baru. Silakan ubah isi pengumuman ini melalui halaman Admin sesuai jadwal dan ketentuan resmi RA Masithoh Kutasari.</p><ul><li>Siapkan berkas fotokopi Akta Kelahiran dan Kartu Keluarga.</li><li>Orang tua dapat mengisi formulir awal secara daring di halaman Pendaftaran.</li><li>Tim panitia akan menghubungi melalui WhatsApp untuk jadwal silaturahmi.</li></ul>',
+      '<p><strong>TODO:</strong> Ini adalah contoh pengumuman pendaftaran murid baru. Silakan ubah isi pengumuman ini melalui halaman Admin sesuai jadwal dan ketentuan resmi RA Masyitoh Kutasari.</p><ul><li>Siapkan berkas fotokopi Akta Kelahiran dan Kartu Keluarga.</li><li>Orang tua dapat mengisi formulir awal secara daring di halaman Pendaftaran.</li><li>Tim panitia akan menghubungi melalui WhatsApp untuk jadwal silaturahmi.</li></ul>',
     coverImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.webp',
     status: 'PUBLISHED' as const,
   },
@@ -182,7 +182,7 @@ export const INITIAL_POSTS = [
     summary:
       'TODO: Dokumentasi kegiatan luar ruang yang melatih keberanian, keseimbangan, dan kerja sama antar teman.',
     content:
-      '<p><strong>TODO:</strong> Sesuaikan isi berita ini dengan kegiatan luar ruang terbaru di RA Masithoh Kutasari.</p><p>Bermain di halaman terbuka membantu anak melatih koordinasi gerak tubuh sekaligus menumbuhkan keceriaan bersama teman sebaya.</p>',
+      '<p><strong>TODO:</strong> Sesuaikan isi berita ini dengan kegiatan luar ruang terbaru di RA Masyitoh Kutasari.</p><p>Bermain di halaman terbuka membantu anak melatih koordinasi gerak tubuh sekaligus menumbuhkan keceriaan bersama teman sebaya.</p>',
     coverImage: '/src/assets/images/activity_outdoor_play_1795675540412.webp',
     status: 'PUBLISHED' as const,
   },

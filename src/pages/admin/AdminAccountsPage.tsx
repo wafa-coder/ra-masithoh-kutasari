@@ -29,7 +29,7 @@ export function AdminAccountsPage() {
   const [deleting, setDeleting] = useState(false);
 
   useDocumentMeta({
-    title: 'Akun Admin – Admin RA Masithoh Kutasari',
+    title: 'Akun Admin – Admin RA Masyitoh Kutasari',
     description: 'Ganti kata sandi dan kelola akun pengelola website.',
   });
 

@@ -19,7 +19,7 @@ export function AdminDashboardPage() {
   const registrationEnabled = isRegistrationEnabled(settings);
 
   useDocumentMeta({
-    title: 'Dashboard Admin – RA Masithoh Kutasari',
+    title: 'Dashboard Admin – RA Masyitoh Kutasari',
     description: 'Ringkasan konten dan pendaftar sekolah.',
   });
 
@@ -78,7 +78,7 @@ export function AdminDashboardPage() {
     <AdminLayout title="Dashboard Pengelola">
       <div className="space-y-8">
         <p className="text-sm text-ink-muted">
-          Selamat datang di panel pengelola RA Masithoh Kutasari. Pilih menu di sebelah kiri untuk memperbarui isi website.
+          Selamat datang di panel pengelola RA Masyitoh Kutasari. Pilih menu di sebelah kiri untuk memperbarui isi website.
         </p>
 
         {/* Summary Strip */}

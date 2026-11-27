@@ -25,7 +25,7 @@ export function AdminSettingsPage() {
   const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   useDocumentMeta({
-    title: 'Pengaturan Sekolah – Admin RA Masithoh Kutasari',
+    title: 'Pengaturan Sekolah – Admin RA Masyitoh Kutasari',
     description: 'Kelola identitas sekolah, sambutan, visi misi, program, kontak, dan biaya PPDB.',
   });
 

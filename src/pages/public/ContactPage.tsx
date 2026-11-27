@@ -6,7 +6,7 @@ import { buildWhatsappUrl, safeUrlOrEmpty } from '../../lib/validators';
 
 export function ContactPage() {
   const { settings } = useSchool();
-  const schoolName = settings?.schoolName || 'RA Masithoh Kutasari';
+  const schoolName = settings?.schoolName || 'RA Masyitoh Kutasari';
 
   useDocumentMeta({
     title: `Kontak & Lokasi – ${schoolName}`,
