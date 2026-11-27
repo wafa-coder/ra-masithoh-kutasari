@@ -9,7 +9,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   heroTitle: 'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masithoh Kutasari',
   heroSubtitle:
     'Raudhatul Athfal di Kutasari yang mendampingi langkah awal ananda mengenal huruf, Al-Qur’an, kemandirian, dan keceriaan belajar.', // TODO: Sesuaikan kalimat sambutan hero
-  heroImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.jpg', // TODO: Ganti dengan foto sekolah asli
+  heroImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.webp', // TODO: Ganti dengan foto sekolah asli
   logoUrl: '', // TODO: Unggah logo resmi RA Masithoh Kutasari melalui Admin
   welcomeMessage:
     'Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di halaman resmi RA Masithoh Kutasari. Kami hadir sebagai mitra orang tua dalam menyiapkan fondasi karakter Islami, rasa ingin tahu, dan kegembiraan belajar bagi buah hati tercinta sebelum memasuki jenjang sekolah dasar.', // TODO: Ganti dengan sambutan resmi Kepala Sekolah
@@ -98,21 +98,21 @@ export const INITIAL_TEACHERS = [
     name: 'TODO: Nama Kepala Sekolah',
     role: 'Kepala RA Masithoh Kutasari',
     bio: 'TODO: Tuliskan pengalaman mendidik dan peran di sekolah.',
-    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.jpg',
+    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.webp',
     sortOrder: 1,
   },
   {
     name: 'TODO: Nama Guru Kelompok A',
     role: 'Wali Kelas Kelompok A',
     bio: 'TODO: Tuliskan bidang pendampingan anak usia 4–5 tahun.',
-    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.jpg',
+    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.webp',
     sortOrder: 2,
   },
   {
     name: 'TODO: Nama Guru Kelompok B',
     role: 'Wali Kelas Kelompok B',
     bio: 'TODO: Tuliskan bidang pendampingan anak usia 5–6 tahun.',
-    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.jpg',
+    photo: '/src/assets/images/teacher_portrait_sample_1795675540888.webp',
     sortOrder: 3,
   },
 ];
@@ -135,22 +135,22 @@ export const INITIAL_ALBUMS = [
 export const INITIAL_PHOTOS = [
   {
     albumTitle: 'Kegiatan Belajar di Kelas',
-    url: '/src/assets/images/activity_quran_story_1795675538865.jpg',
+    url: '/src/assets/images/activity_quran_story_1795675538865.webp',
     caption: 'TODO: Contoh foto kegiatan membaca cerita Islami bersama guru.',
   },
   {
     albumTitle: 'Bermain & Olahraga Luar Ruang',
-    url: '/src/assets/images/activity_outdoor_play_1795675540412.jpg',
+    url: '/src/assets/images/activity_outdoor_play_1795675540412.webp',
     caption: 'TODO: Contoh foto kegiatan bermain keseimbangan di halaman sekolah.',
   },
   {
     albumTitle: 'Karya & Kreativitas Anak',
-    url: '/src/assets/images/activity_art_craft_1795675540195.jpg',
+    url: '/src/assets/images/activity_art_craft_1795675540195.webp',
     caption: 'TODO: Contoh foto karya origami dan pengenalan huruf anak.',
   },
   {
     albumTitle: 'Kegiatan Belajar di Kelas',
-    url: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.jpg',
+    url: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.webp',
     caption: 'TODO: Contoh foto suasana lingkungan belajar di sekolah.',
   },
 ];
@@ -163,7 +163,7 @@ export const INITIAL_POSTS = [
       'TODO: Ringkasan jadwal, persyaratan, dan tata cara pendaftaran murid baru di RA Masithoh Kutasari.',
     content:
       '<p><strong>TODO:</strong> Ini adalah contoh pengumuman pendaftaran murid baru. Silakan ubah isi pengumuman ini melalui halaman Admin sesuai jadwal dan ketentuan resmi RA Masithoh Kutasari.</p><ul><li>Siapkan berkas fotokopi Akta Kelahiran dan Kartu Keluarga.</li><li>Orang tua dapat mengisi formulir awal secara daring di halaman Pendaftaran.</li><li>Tim panitia akan menghubungi melalui WhatsApp untuk jadwal silaturahmi.</li></ul>',
-    coverImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.jpg',
+    coverImage: '/src/assets/images/hero_ra_masithoh_modern_1795685864726.webp',
     status: 'PUBLISHED' as const,
   },
   {
@@ -173,7 +173,7 @@ export const INITIAL_POSTS = [
       'TODO: Cerita singkat mengenai kegiatan pembelajaran harian anak melalui dongeng teladan dan permainan edukatif.',
     content:
       '<p><strong>TODO:</strong> Ubah artikel ini melalui halaman Admin dengan berita kegiatan sekolah yang sebenarnya.</p><p>Melalui kegiatan mendengarkan cerita di atas tikar bersama ibu guru, anak-anak berlatih menyimak, bertanya, dan meneladani sikap baik dalam keseharian.</p>',
-    coverImage: '/src/assets/images/activity_quran_story_1795675538865.jpg',
+    coverImage: '/src/assets/images/activity_quran_story_1795675538865.webp',
     status: 'PUBLISHED' as const,
   },
   {
@@ -183,7 +183,7 @@ export const INITIAL_POSTS = [
       'TODO: Dokumentasi kegiatan luar ruang yang melatih keberanian, keseimbangan, dan kerja sama antar teman.',
     content:
       '<p><strong>TODO:</strong> Sesuaikan isi berita ini dengan kegiatan luar ruang terbaru di RA Masithoh Kutasari.</p><p>Bermain di halaman terbuka membantu anak melatih koordinasi gerak tubuh sekaligus menumbuhkan keceriaan bersama teman sebaya.</p>',
-    coverImage: '/src/assets/images/activity_outdoor_play_1795675540412.jpg',
+    coverImage: '/src/assets/images/activity_outdoor_play_1795675540412.webp',
     status: 'PUBLISHED' as const,
   },
 ];
