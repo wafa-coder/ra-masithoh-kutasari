@@ -1,6 +1,6 @@
 ra-masyitoh-kutasari.web.id, www.ra-masyitoh-kutasari.web.id {
     # Kompresi Brotli/Gzip untuk semua respons teks
-    encode zstd br gzip
+    encode zstd gzip
 
     # Cache panjang untuk aset Vite (hash di nama file) & font
     @static {
