@@ -1,0 +1,3 @@
+ra-masyitoh-kutasari.web.id, www.ra-masyitoh-kutasari.web.id {
+    reverse_proxy 127.0.0.1:3000
+}
