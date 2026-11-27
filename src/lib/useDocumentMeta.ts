@@ -103,8 +103,8 @@ export function useDocumentMeta({ title, description, schoolName, keywords }: Me
         url: origin,
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: -7.84016,
-          longitude: 109.04016,
+          latitude: -7.3945404,
+          longitude: 108.8004317,
         },
       };
       if (image) schema.image = image;

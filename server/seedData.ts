@@ -69,8 +69,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone: '(0280) 000-000', // TODO: Isi nomor telepon kantor sekolah
   email: 'kontak@ra-masyitoh-kutasari.web.id', // TODO: Isi alamat email resmi sekolah
   serviceHours: 'Senin – Sabtu, 07.30 – 12.00 WIB', // TODO: Sesuaikan jam layanan tata usaha/pendaftaran
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-7.84016,109.04016',
-  mapsEmbedUrl: 'https://maps.google.com/maps?q=-7.84016,109.04016&z=16&output=embed',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-7.3945404,108.8004317',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=-7.3945404,108.8004317&z=16&output=embed',
   instagramUrl: '', // TODO: Isi tautan Instagram resmi jika ada
   facebookUrl: '', // TODO: Isi tautan Facebook resmi jika ada
   youtubeUrl: '', // TODO: Isi tautan YouTube resmi jika ada

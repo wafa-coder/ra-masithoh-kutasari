@@ -53,6 +53,7 @@ import {
   teacherSchema,
 } from './src/lib/validators';
 import type { AdminUser, Album, Photo, Post, Registration, SiteSettings, Teacher } from './src/lib/types';
+import { injectSeoMeta, notifyIndexNow, INDEXNOW_KEY } from './server/seo';
 
 initSchema();
 seedPlaceholderContentIfEmpty();
@@ -172,6 +173,11 @@ async function startServer() {
       .send(
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`,
       );
+  });
+
+  // IndexNow key verification file
+  app.get(`/${INDEXNOW_KEY}.txt`, (_req, res) => {
+    res.type('text/plain').send(INDEXNOW_KEY);
   });
 
   // ---------------- PUBLIC API ----------------
@@ -741,6 +747,12 @@ async function startServer() {
       Number(info.lastInsertRowid),
     )!;
     res.status(201).json({ post, message: 'Berita berhasil disimpan.' });
+
+    // Notify search engines via IndexNow
+    if (post.status === 'PUBLISHED') {
+      const baseUrl = getBaseUrl();
+      notifyIndexNow(baseUrl, [`${baseUrl}/berita/${encodeURIComponent(post.slug)}`, `${baseUrl}/berita`, `${baseUrl}/`]);
+    }
   });
 
   app.put('/api/admin/posts/:id', requireAdmin, (req, res) => {
@@ -793,6 +805,12 @@ async function startServer() {
       id,
     )!;
     res.json({ post, message: 'Berita berhasil diperbarui.' });
+
+    // Notify search engines via IndexNow
+    if (post.status === 'PUBLISHED') {
+      const baseUrl = getBaseUrl();
+      notifyIndexNow(baseUrl, [`${baseUrl}/berita/${encodeURIComponent(post.slug)}`, `${baseUrl}/berita`]);
+    }
   });
 
   app.delete('/api/admin/posts/:id', requireAdmin, (req, res) => {
@@ -1152,14 +1170,38 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      const indexHtml = path.resolve(distDir, 'index.html');
-      if (fs.existsSync(indexHtml)) {
-        res.sendFile(indexHtml);
-      } else {
+    const indexHtmlPath = path.resolve(distDir, 'index.html');
+    let templateHtml = '';
+    if (fs.existsSync(indexHtmlPath)) {
+      templateHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+    }
+
+    app.use(express.static(distDir, { index: false }));
+
+    app.get('*', (req, res) => {
+      if (!templateHtml) {
         res.status(500).send('Build aplikasi belum tersedia. Jalankan npm run build.');
+        return;
       }
+
+      const baseUrl = getBaseUrl();
+      const settings = getAllSettings() as unknown as Record<string, string>;
+
+      // If this is a blog post URL, fetch the post data for rich meta
+      let post: Post | null = null;
+      const blogMatch = req.path.match(/^\/berita\/([^/]+)\/?$/);
+      if (blogMatch) {
+        post =
+          queryOne<Post>(
+            `SELECT id, title, slug, summary, content, cover_image as coverImage, status,
+                    published_at as publishedAt, created_at as createdAt, updated_at as updatedAt
+             FROM posts WHERE slug = ? AND status = 'PUBLISHED'`,
+            decodeURIComponent(blogMatch[1]),
+          ) || null;
+      }
+
+      const html = injectSeoMeta(templateHtml, req.path, baseUrl, settings, post);
+      res.type('html').send(html);
     });
   }
 
