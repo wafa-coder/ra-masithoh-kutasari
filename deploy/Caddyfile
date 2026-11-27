@@ -1,3 +1,25 @@
 ra-masyitoh-kutasari.web.id, www.ra-masyitoh-kutasari.web.id {
+    # Kompresi Brotli/Gzip untuk semua respons teks
+    encode zstd br gzip
+
+    # Cache panjang untuk aset Vite (hash di nama file) & font
+    @static {
+        path /assets/* /fonts/*
+    }
+    header @static Cache-Control "public, max-age=31536000, immutable"
+
+    # Cache sedang untuk gambar statis (tidak ada hash di nama)
+    @images {
+        path /src/assets/images/*
+    }
+    header @images Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+    # Cache untuk uploads
+    @uploads {
+        path /uploads/*
+    }
+    header @uploads Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
     reverse_proxy 127.0.0.1:3000
 }
+
