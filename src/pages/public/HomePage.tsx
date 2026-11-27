@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin, MessageCircle } from 'lucide-react';
 import { PublicLayout } from '../../components/PublicLayout';
+import { HeroEnter, Reveal } from '../../components/Reveal';
 import { SafeImage } from '../../components/SafeImage';
 import { useSchool } from '../../context/SchoolContext';
 import { apiGet } from '../../lib/api';
@@ -69,18 +70,25 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
-            <p className="text-sm font-semibold text-emerald-primary tracking-wide">
-              Raudhatul Athfal · Kutasari
-            </p>
-            <h1 className="font-display text-[clamp(1.85rem,4.2vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink text-balance">
-              {settings?.heroTitle ||
-                'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masithoh Kutasari'}
-            </h1>
-            <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-              {settings?.heroSubtitle ||
-                'Lingkungan belajar anak usia dini yang hangat, Islami, dan mendampingi ananda belajar lewat bermain.'}
-            </p>
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+            <HeroEnter delay={0.04}>
+              <p className="text-sm font-semibold text-emerald-primary tracking-wide">
+                Raudhatul Athfal · Kutasari
+              </p>
+            </HeroEnter>
+            <HeroEnter delay={0.1}>
+              <h1 className="font-display text-[clamp(1.85rem,4.2vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink text-balance">
+                {settings?.heroTitle ||
+                  'Tumbuh Ceria, Berakhlak Mulia Bersama RA Masithoh Kutasari'}
+              </h1>
+            </HeroEnter>
+            <HeroEnter delay={0.16}>
+              <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
+                {settings?.heroSubtitle ||
+                  'Lingkungan belajar anak usia dini yang hangat, Islami, dan mendampingi ananda belajar lewat bermain.'}
+              </p>
+            </HeroEnter>
+            <HeroEnter delay={0.22}>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
               {registrationEnabled ? (
                 <Link
                   to="/pendaftaran"
@@ -112,9 +120,10 @@ export function HomePage() {
                 Pendaftaran murid baru secara daring saat ini sedang dinonaktifkan oleh pengelola sekolah.
               </p>
             )}
+            </HeroEnter>
           </div>
 
-          <div className="lg:col-span-6">
+          <HeroEnter delay={0.14} y={14} scale={0.98} className="lg:col-span-6">
             <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[430px] rounded-2xl sm:rounded-3xl overflow-hidden bg-surface-soft shadow-[0_24px_60px_-16px_rgba(15,36,25,0.16)]">
               <SafeImage
                 src={settings?.heroImage}
@@ -123,7 +132,7 @@ export function HomePage() {
                 priority
               />
             </div>
-          </div>
+          </HeroEnter>
         </div>
       </section>
 
@@ -159,27 +168,26 @@ export function HomePage() {
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {programs.slice(0, 4).map((prog, index) => (
-              <div
-                key={`${prog.title}-${index}`}
-                className="p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/12 hover:bg-white/[0.07] transition-colors duration-200 flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono tabular-nums font-semibold text-amber-warm">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {prog.schedule && (
-                      <span className="text-white/60">{prog.schedule}</span>
-                    )}
+              <Reveal key={`${prog.title}-${index}`} delay={index * 0.06} className="h-full">
+                <div className="h-full p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/12 hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-mono tabular-nums font-semibold text-amber-warm">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {prog.schedule && (
+                        <span className="text-white/60">{prog.schedule}</span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-lg font-semibold text-white leading-snug">
+                      {prog.title}
+                    </h3>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-white leading-snug">
-                    {prog.title}
-                  </h3>
+                  <p className="text-sm text-white/75 leading-relaxed tracking-[0.01em]">
+                    {prog.description}
+                  </p>
                 </div>
-                <p className="text-sm text-white/75 leading-relaxed tracking-[0.01em]">
-                  {prog.description}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -215,11 +223,11 @@ export function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <article
-                key={post.id}
-                className="group flex flex-col rounded-2xl bg-surface border border-border-hair overflow-hidden hover:border-emerald-primary/40 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-12px_rgba(15,36,25,0.1)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              >
+            {posts.map((post, idx) => (
+              <Reveal key={post.id} delay={idx * 0.07} className="h-full">
+                <article
+                  className="h-full group flex flex-col rounded-2xl bg-surface border border-border-hair overflow-hidden hover:border-emerald-primary/40 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-12px_rgba(15,36,25,0.1)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                >
                 <Link
                   to={`/berita/${post.slug}`}
                   className="aspect-[16/10] bg-surface-soft block overflow-hidden"
@@ -257,6 +265,7 @@ export function HomePage() {
                   </Link>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         )}
@@ -292,30 +301,31 @@ export function HomePage() {
                       ? 'aspect-[4/3] lg:aspect-auto lg:col-span-6 lg:min-h-[210px]'
                       : 'aspect-[4/3] lg:aspect-auto lg:col-span-3 lg:min-h-[210px]';
                 return (
-                  <Link
-                    key={photo.id}
-                    to="/galeri"
-                    className={`group relative rounded-2xl overflow-hidden bg-surface-soft block ${spanClass}`}
-                  >
-                    <SafeImage
-                      src={photo.url}
-                      alt={photo.caption || 'Kegiatan anak RA Masithoh Kutasari'}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      {photo.albumTitle && (
-                        <p className="text-[11px] font-medium text-white/75 mb-0.5">
-                          {photo.albumTitle}
-                        </p>
-                      )}
-                      {photo.caption && (
-                        <p className="text-sm font-medium text-white line-clamp-2 leading-snug">
-                          {photo.caption}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
+                  <Reveal key={photo.id} delay={idx * 0.06} className={spanClass}>
+                    <Link
+                      to="/galeri"
+                      className="group relative rounded-2xl overflow-hidden bg-surface-soft block w-full h-full"
+                    >
+                      <SafeImage
+                        src={photo.url}
+                        alt={photo.caption || 'Kegiatan anak RA Masithoh Kutasari'}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                        {photo.albumTitle && (
+                          <p className="text-[11px] font-medium text-white/75 mb-0.5">
+                            {photo.albumTitle}
+                          </p>
+                        )}
+                        {photo.caption && (
+                          <p className="text-sm font-medium text-white line-clamp-2 leading-snug">
+                            {photo.caption}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  </Reveal>
                 );
               })}
             </div>
@@ -341,25 +351,26 @@ export function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                {teachers.map((teacher) => (
-                  <div
-                    key={teacher.id}
-                    className="group rounded-2xl border border-border-hair bg-canvas overflow-hidden hover:border-emerald-primary/40 transition-colors"
-                  >
-                    <div className="aspect-[4/5] bg-surface-soft overflow-hidden">
-                      <SafeImage
-                        src={teacher.photo}
-                        alt={teacher.name}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                      />
+                {teachers.map((teacher, idx) => (
+                  <Reveal key={teacher.id} delay={idx * 0.06} className="h-full">
+                    <div
+                      className="h-full group rounded-2xl border border-border-hair bg-canvas overflow-hidden hover:border-emerald-primary/40 hover:-translate-y-0.5 transition-all duration-200"
+                    >
+                      <div className="aspect-[4/5] bg-surface-soft overflow-hidden">
+                        <SafeImage
+                          src={teacher.photo}
+                          alt={teacher.name}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      </div>
+                      <div className="p-5 space-y-1">
+                        <h3 className="font-display text-base font-semibold text-ink">
+                          {teacher.name}
+                        </h3>
+                        <p className="text-xs font-medium text-emerald-primary">{teacher.role}</p>
+                      </div>
                     </div>
-                    <div className="p-5 space-y-1">
-                      <h3 className="font-display text-base font-semibold text-ink">
-                        {teacher.name}
-                      </h3>
-                      <p className="text-xs font-medium text-emerald-primary">{teacher.role}</p>
-                    </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -369,7 +380,8 @@ export function HomePage() {
 
       {/* 5. Bottom CTA Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-        <div className="rounded-3xl border border-border-hair bg-surface-soft p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+        <Reveal>
+          <div className="rounded-3xl border border-border-hair bg-surface-soft p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
           <div className="space-y-3 max-w-2xl">
             <p className="text-sm font-semibold text-emerald-primary">
               Penerimaan Peserta Didik Baru
@@ -419,6 +431,7 @@ export function HomePage() {
             )}
           </div>
         </div>
+        </Reveal>
       </section>
     </PublicLayout>
   );

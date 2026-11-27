@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, MessageCircle, X } from 'lucide-react';
+import { m } from 'motion/react';
 import { useSchool } from '../context/SchoolContext';
 import { buildWhatsappUrl, isRegistrationEnabled, safeUrlOrEmpty } from '../lib/validators';
 
@@ -157,7 +158,14 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <m.main
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        className="flex-1"
+      >
+        {children}
+      </m.main>
 
       {/* Modern Deep Botanical Footer */}
       <footer className="mt-16 sm:mt-20 lg:mt-24 bg-forest-deep text-white">
